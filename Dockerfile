@@ -1,5 +1,5 @@
 # Multi-purpose Dockerfile - works for both dev and production
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -12,7 +12,7 @@ COPY . .
 RUN npm run build
 
 # Production stage with nginx
-FROM nginx:1.31.9-alpine AS production
+FROM nginx:1.31.11-alpine AS production
 
 # Install curl for healthcheck
 RUN apk add --no-cache curl
@@ -28,7 +28,7 @@ EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
 
 # Development stage - just node with dependencies
-FROM node:20-alpine AS development
+FROM node:24-alpine AS development
 
 WORKDIR /app
 
