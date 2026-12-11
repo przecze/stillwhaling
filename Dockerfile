@@ -12,7 +12,7 @@ COPY . .
 RUN npm run build
 
 # Production stage with nginx
-FROM nginx:alpine AS production
+FROM nginx:1.31.9-alpine AS production
 
 # Install curl for healthcheck
 RUN apk add --no-cache curl

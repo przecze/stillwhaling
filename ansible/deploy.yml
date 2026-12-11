@@ -27,7 +27,7 @@
 # =============================================================================
 
 - name: Deploy stillwhaling project
-  hosts: bluh
+  hosts: jans
   
   vars:
     # SAFETY: This is the ONLY directory we touch on the server
